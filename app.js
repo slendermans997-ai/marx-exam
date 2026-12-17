@@ -1,4 +1,5 @@
 const STORE = { history: 'marx_exam_history_v1', wrong: 'marx_exam_wrong_v1' };
+QUESTION_BANK.push(...(window.EXTRA_BANK || []));
 const config = { single: {name:'单项选择题', count:40, score:1}, multiple:{name:'多项选择题', count:15, score:2}, judge:{name:'正误判断题', count:10, score:1} };
 let state = { screen:'home', exam:null, result:null };
 const $ = (s) => document.querySelector(s);
