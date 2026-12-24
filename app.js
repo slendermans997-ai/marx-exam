@@ -1,6 +1,6 @@
 const STORE = { history: 'marx_exam_history_v1', wrong: 'marx_exam_wrong_v1', settings: 'marx_exam_settings_v1' };
 const textbookChapters = ['导论','第一章','第二章','第三章','第四章','第五章','第六章','第七章'];
-const questionKey = q => `${q.type}|${String(q.text||'').replace(/[\s\u3000（）()【】\[\]，。；：、！？]/g,'')}`;
+const questionKey = q => `${q.type}|${String(q.text||'').replace(/[\s\u3000（）()【】\[\]，。；：、！？:]/g,'')}`;
 const seenQuestionKeys = new Set(QUESTION_BANK.map(questionKey));
 const inferChapter = q => { const t=String(q.text||''); if(/共产主义|按需分配|自由而全面|远大理想|自由王国/.test(t))return '第七章'; if(/社会主义|苏联|苏俄|新经济政策|战时共产主义|十月革命|无产阶级专政/.test(t))return '第六章'; if(/垄断|帝国主义|金融资本|国家垄断资本|经济全球化|当代资本主义|资本主义民主|资本主义发展/.test(t))return '第五章'; if(/商品|货币|剩余价值|劳动力商品|资本循环|资本积累|资本主义经济危机|生产过剩|价值规律/.test(t))return '第四章'; if(/社会存在|社会意识|生产力|生产关系|经济基础|上层建筑|阶级|人民群众|社会形态|社会革命|社会改革|劳动发展史/.test(t))return '第三章'; if(/实践|认识|真理|谬误|感性认识|理性认识|价值判断|认识主体|认识客体/.test(t))return '第二章'; if(/马克思主义|唯物主义|唯心主义|物质|意识|辩证法|矛盾|联系|发展|运动|规律|否定之否定/.test(t))return '第一章'; return '导论'; };
 for (const sourceQuestion of [...(window.EXTRA_BANK || []), ...(window.ONLINE_BANK || []), ...(window.EXAM_BANK || []), ...(window.MULTI_BANK || []), ...(window.JUDGE_BANK || [])]) { const q=sourceQuestion.chapter==='在线自测题'?{...sourceQuestion,chapter:inferChapter(sourceQuestion)}:sourceQuestion; const key = questionKey(q); if (!seenQuestionKeys.has(key)) { QUESTION_BANK.push(q); seenQuestionKeys.add(key); } }
@@ -12,8 +12,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&
 const load = (key, fallback=[]) => { try{return JSON.parse(localStorage.getItem(key)) || fallback}catch{return fallback} };
 const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 const wrongAutoRemoveEnabled = () => load(STORE.settings, {}).autoRemoveWrong !== false;
-const syncStoredWrongTypes = () => { const items=load(STORE.wrong); if(!Array.isArray(items)||!items.length)return; const currentById=new Map(QUESTION_BANK.map(q=>[q.id,q])); let changed=false; const next=items.map(item=>{ const current=currentById.get(item.id); if(current&&current.type!==item.type){ changed=true; return {...item,type:current.type}; } return item; }); if(changed)save(STORE.wrong,next); };
-syncStoredWrongTypes();
+const syncStoredWrongQuestions = () => { const items=load(STORE.wrong); if(!Array.isArray(items)||!items.length)return; const currentById=new Map(QUESTION_BANK.map(q=>[q.id,q])); let changed=false; const next=items.map(item=>{ const current=currentById.get(item.id); if(!current)return item; const stale=current.type!==item.type||current.text!==item.text||JSON.stringify(current.options)!==JSON.stringify(item.options)||JSON.stringify(current.answer)!==JSON.stringify(item.answer)||current.chapter!==item.chapter; if(stale){ changed=true; return {...current,myAnswer:item.myAnswer}; } return item; }); if(changed)save(STORE.wrong,next); };
+syncStoredWrongQuestions();
 const shuffle = (arr) => { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a };
 const sameAnswers = (a,b) => [...a].sort().join('') === [...b].sort().join('');
 function render(){ const app=$('#app'); app.innerHTML = state.screen==='home'?homeView():state.screen==='exam'?examView():state.screen==='result'?resultView():homeView(); app.querySelectorAll('.dot.empty').forEach(el=>el.classList.replace('empty','unanswered')); bind(); }
