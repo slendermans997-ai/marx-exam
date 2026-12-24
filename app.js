@@ -12,6 +12,8 @@ const esc = (s) => String(s ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&
 const load = (key, fallback=[]) => { try{return JSON.parse(localStorage.getItem(key)) || fallback}catch{return fallback} };
 const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 const wrongAutoRemoveEnabled = () => load(STORE.settings, {}).autoRemoveWrong !== false;
+const syncStoredWrongTypes = () => { const items=load(STORE.wrong); if(!Array.isArray(items)||!items.length)return; const currentById=new Map(QUESTION_BANK.map(q=>[q.id,q])); let changed=false; const next=items.map(item=>{ const current=currentById.get(item.id); if(current&&current.type!==item.type){ changed=true; return {...item,type:current.type}; } return item; }); if(changed)save(STORE.wrong,next); };
+syncStoredWrongTypes();
 const shuffle = (arr) => { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a };
 const sameAnswers = (a,b) => [...a].sort().join('') === [...b].sort().join('');
 function render(){ const app=$('#app'); app.innerHTML = state.screen==='home'?homeView():state.screen==='exam'?examView():state.screen==='result'?resultView():homeView(); app.querySelectorAll('.dot.empty').forEach(el=>el.classList.replace('empty','unanswered')); bind(); }
