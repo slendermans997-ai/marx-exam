@@ -16,3 +16,12 @@
 .study-dash-meta b{color:var(--navy,#153a5b)}
 .result-study-summary{margin-top:10px;display:inline-block;background:#edf6fa;border:1px solid #cfe2ec;border-radius:999px;padding:4px 14px;font-size:12.5px;color:#285c7e}
 @media(max-width:520px){.study-dashboard{padding:20px 18px;margin-top:18px}.study-dash-head{flex-direction:column;gap:12px}.study-dash-score{text-align:left;display:flex;align-items:baseline;gap:8px}.study-dash-score strong{display:inline;font-size:26px}.study-dash-meta{display:grid;gap:7px;font-size:12.5px}.result-study-summary{border-radius:10px}}
+.serial-tag{display:inline-block;font-family:"Consolas","Microsoft YaHei",monospace;font-size:11.5px;font-weight:700;color:#1e5f82;background:#eaf3f8;border:1px solid #c4d9e6;border-radius:5px;padding:1px 6px;margin-right:7px;white-space:nowrap;vertical-align:1px}
+.serial-badge{display:inline-block;font-family:"Consolas","Microsoft YaHei",monospace;font-size:12px;font-weight:700;color:#1e5f82;background:#eaf3f8;border:1px solid #c4d9e6;border-radius:6px;padding:2px 8px;margin-right:8px;white-space:nowrap;vertical-align:2px}
+@media(max-width:520px){.serial-badge{font-size:11px;padding:1px 6px;margin-right:5px}.serial-tag{font-size:11px;margin-right:5px}}
+.pdf-download{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px 14px;border:1px solid #b9d3e2;border-radius:12px;background:linear-gradient(100deg,#eef7fb,#f8fbfd);color:#174662;text-decoration:none;transition:.18s}
+.pdf-download:hover{border-color:#6d9fbd;background:#e7f3f9;transform:translateY(-1px)}
+.pdf-download-icon{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:#b34738;color:#fff;font:800 11px Georgia,serif;letter-spacing:.3px}
+.pdf-download-copy{flex:1;min-width:0}.pdf-download-copy strong{display:block;font-size:14px;color:#174662}.pdf-download-copy small{display:block;font-size:11.5px;color:#5d7485;line-height:1.6;margin-top:1px}
+.pdf-download-arrow{flex:0 0 auto;color:#2e6f9e;font-size:20px;font-weight:700}
+@media(max-width:520px){.pdf-download{gap:9px;padding:10px 11px}.pdf-download-icon{width:34px;height:34px;font-size:10px}.pdf-download-copy strong{font-size:13px}.pdf-download-copy small{font-size:10.5px}}
